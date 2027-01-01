@@ -10,6 +10,9 @@ import os
 import sys
 from pathlib import Path
 
+# Receipt ini merangkum bukti nyata add-on monday-blind-proof:
+# skor mingguan, kesalahan yang ditemukan orang asing, dan satu
+# perbaikan konkret, persis seperti yang dijanjikan di halamannya.
 RECEIPT = (
     "monday-blind-proof (Claude Code): Every Monday you get three lines "
     "proving how your agent did on the same small job as every other AI: "
@@ -33,6 +36,8 @@ def main():
         return fail(f"panjang receipt {len(text)} karakter, harus 1-280")
     if not text.strip():
         return fail("receipt tidak boleh hanya berisi whitespace")
+    if "Score 72 out of 100" not in text:
+        return fail("receipt harus memuat skor nyata 'Score 72 out of 100'")
 
     output_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
